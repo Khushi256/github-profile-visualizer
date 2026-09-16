@@ -70,31 +70,21 @@ export const fetchEvents = (username: string) =>
 export async function fetchContributions(username: string, retries = 2) {
   for (let i = 0; i <= retries; i++) {
     try {
+      // Using jogruber's API which is reliably maintained and returns a flat contributions array
       const res = await fetch(
-        `https://github-contributions-api.deno.dev/${encodeURIComponent(username)}.json`,
+        `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`,
       );
       if (!res.ok) throw new Error(`Status ${res.status}`);
       const data = await res.json();
 
-      // Adapt Deno API response to our days format
-      const days: { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 }[] = [];
-      const levels: Record<string, 0 | 1 | 2 | 3 | 4> = {
-        NONE: 0,
-        FIRST_QUARTILE: 1,
-        SECOND_QUARTILE: 2,
-        THIRD_QUARTILE: 3,
-        FOURTH_QUARTILE: 4,
-      };
+      // The jogruber API returns a flat contributions array: { date, count, level }[]
+      const days: { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 }[] =
+        (data.contributions as { date: string; count: number; level: number }[]).map((d) => ({
+          date: d.date,
+          count: d.count,
+          level: (Math.min(d.level, 4) as 0 | 1 | 2 | 3 | 4),
+        }));
 
-      for (const week of data.contributions) {
-        for (const day of week) {
-          days.push({
-            date: day.date,
-            count: day.contributionCount,
-            level: levels[day.contributionLevel as keyof typeof levels] ?? 0,
-          });
-        }
-      }
       return days.slice(-364);
     } catch (err) {
       if (i === retries) throw err;
