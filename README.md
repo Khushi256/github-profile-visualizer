@@ -1,80 +1,91 @@
-# GitSnap
+#  GitSnap
 
-GitSnap is a high-performance GitHub profile visualization dashboard designed to transform raw developer activity data into meaningful, data-driven narratives. By leveraging custom SVG charts, real-time analytics, and immersive WebGL backgrounds, it provides recruiters and developers with a comprehensive overview of engineering impact, technical evolution, and open-source contributions.
+ A modern GitHub analytics dashboard that transforms GitHub profiles into interactive, data-driven insights using React, TypeScript, and Three.js.
 
-## Project Overview
+##  Features
 
-GitSnap aims to bridge the gap between complex GitHub event streams and human-readable insights. It allows users to enter any GitHub username and instantly generate a curated gallery of their coding journey. The dashboard is optimized for recruiter analytics, highlighting key signals such as consistent contribution patterns, technical stack maturation, and community engagement.
+-  Real-time GitHub profile analytics
+-  Interactive contribution heatmap
+-  Tech stack & language insights
+-  Open-source contribution analysis
+-  Weekday vs. weekend activity visualization
+-  Immersive WebGL backgrounds with Three.js
+-  Responsive, modern UI
 
-## Key Features
+---
 
-- **Immersive Shader Backgrounds**: Custom WebGL/GLSL shader backgrounds powered by Three.js for a premium, dynamic visual experience.
-- **Responsive Contribution Heatmap**: A custom-built SVG visualization of activity intensity over the past year, optimized for all screen sizes.
-- **Tech Stack Evolution Timeline**: A longitudinal analysis of language usage, tracking how a developer's toolkit has evolved over time.
-- **Open Source Footprint**: A detailed breakdown of contributions to external repositories, distinguishing between personal projects and community impact.
-- **Work Schedule Analysis**: Statistical visualization of weekday versus weekend activity, providing insights into a developer's consistent work-style.
-- **Technical Breakdown**: Automated analysis of repository distributions, language proficiency, and activity types (Commits, Pull Requests, Issues).
-- **Premium Dark Aesthetic**: A high-contrast, modern interface designed for visual excellence and professional presentation.
+##  Tech Stack
 
-## Technical Architecture
+- **Frontend:** React 19, TypeScript, Vite
+- **Styling:** Tailwind CSS 4
+- **Visualization:** Recharts, Custom SVG
+- **Graphics:** Three.js, GLSL Shaders
+- **Validation:** Zod
+- **Icons:** Lucide React
 
-The application is built using a modern, type-safe stack designed for speed and reliability:
+---
 
-- **Framework**: Vite + React 19 (SPA)
-- **Styling**: Tailwind CSS 4 with custom animations
-- **Graphics**: Three.js & Custom GLSL Shaders
-- **Routing**: Client-side file-based routing
-- **Data Fetching**: Native Fetch API with custom hooks
-- **Visualization**: Recharts and custom SVG implementations
-- **Icons**: Lucide React
-- **Validation**: Zod
+##  Getting Started
 
-## Getting Started
+### Clone the repository
 
-### Prerequisites
+```bash
+git clone https://github.com/your-username/gitsnap.git
+cd gitsnap
+```
 
-- Node.js (Latest LTS recommended)
-- [Bun](https://bun.sh/) (Recommended) or NPM
+### Install dependencies
 
-### Installation
+```bash
+# Bun (recommended)
+bun install
 
-1. Clone the repository:
+# or npm
+npm install
+```
 
-   ```bash
-   git clone https://github.com/your-username/gitsnap.git
-   ```
+### Run locally
 
-2. Install dependencies:
+```bash
+bun run dev
 
-   ```bash
-   bun install
-   # or
-   npm install
-   ```
+# or
+npm run dev
+```
 
-3. Start the development server:
+### Production build
 
-   ```bash
-   bun run dev
-   # or
-   npm run dev
-   ```
+```bash
+bun run build
 
-4. Build for production:
-   ```bash
-   bun run build
-   # or
-   npm run build
-   ```
+# or
+npm run build
+```
 
-## Project Structure
+---
 
-- `/src/components`: Reusable UI components, specialized chart modules, and shader backgrounds.
-- `/src/routes`: File-based routing system and page-level logic.
-- `/src/lib`: Utility functions and data transformation logic.
-- `/src/hooks`: Custom React hooks for data fetching and state management.
-- `/public`: Static assets including logos and global styles.
+##  Project Structure
 
-## License
+```text
+src/
+├── components/   # UI components & charts
+├── hooks/        # Custom React hooks
+├── lib/          # Utilities & data processing
+├── routes/       # Application pages
+└── assets/       # Static assets
+```
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+---
+
+##  Highlights
+
+- Custom SVG-based GitHub visualizations
+- Recruiter-friendly developer insights
+- Beautiful WebGL-powered backgrounds
+- Fast, responsive, and fully type-safe
+
+---
+
+##  License
+
+Licensed under the **MIT License**.
